@@ -1,0 +1,43 @@
+<%- include("../partials/header") %>
+
+<section class="table-container">
+  <h2>All Students</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Course</th>
+        <th>Year</th>
+        <th>Room No</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% if (students.length === 0) { %>
+        <tr>
+          <td colspan="5">No students found</td>
+        </tr>
+      <% } else { %>
+        <% students.forEach(student => { %>
+          <tr>
+            <td><%= student.name %></td>
+            <td><%= student.rollNo %></td>
+            <td><%= student.course %></td>
+            <td><%= student.year %></td>
+            <td>
+              <% if (student.roomId) { %>
+                Room <%= student.roomId.roomNo %>
+              <% } else { %>
+                Not Allocated
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      <% } %>
+    </tbody>
+  </table>
+</section>
+
+<%- include("../partials/footer") %>

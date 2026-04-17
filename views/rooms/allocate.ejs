@@ -1,0 +1,43 @@
+<%- include("../partials/header") %>
+
+<section class="form-container">
+  <h2>Allocate Room</h2>
+
+  <form action="/rooms/allocate" method="POST">
+    <!-- Student Dropdown -->
+    <div class="form-group">
+      <label>Select Student:</label>
+      <select name="studentId" required>
+        <% if (students.length === 0) { %>
+          <option disabled>No students available</option>
+        <% } else { %>
+          <% students.forEach(student => { %>
+            <option value="<%= student._id %>">
+              <%= student.name %> (Roll: <%= student.rollNo %>)
+            </option>
+          <% }) %>
+        <% } %>
+      </select>
+    </div>
+
+    <!-- Room Dropdown -->
+    <div class="form-group">
+      <label>Select Room:</label>
+      <select name="roomId" required>
+        <% if (rooms.length === 0) { %>
+          <option disabled>No available rooms</option>
+        <% } else { %>
+          <% rooms.forEach(room => { %>
+            <option value="<%= room._id %>">
+              Room <%= room.roomNo %> (Capacity: <%= room.capacity %>, Occupied: <%= room.occupants.length %>)
+            </option>
+          <% }) %>
+        <% } %>
+      </select>
+    </div>
+
+    <button type="submit" class="btn">Allocate</button>
+  </form>
+</section>
+
+<%- include("../partials/footer") %>

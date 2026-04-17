@@ -1,0 +1,84 @@
+<%- include("partials/header") %>
+
+<main>
+<section class="dashboard">
+  <h1>🏠 Hostel Management System</h1>
+  <p>Welcome to the Hostel Management Dashboard</p>
+
+  <div class="stats-grid">
+    <div class="card">
+      <h2><%= totalStudents %></h2>
+      <p>Total Students</p>
+    </div>
+
+    <div class="card">
+      <h2><%= totalRooms %></h2>
+      <p>Total Rooms</p>
+    </div>
+
+    <div class="card">
+      <h2><%= allocatedStudents %></h2>
+      <p>Allocated Students</p>
+    </div>
+
+    <div class="card">
+      <h2><%= availableRooms %></h2>
+      <p>Available Rooms</p>
+    </div>
+  </div>
+
+  <div class="nav-links">
+    <a href="/students/register" class="btn">Register Student</a>
+    <a href="/students" class="btn">View Students</a>
+    <a href="/rooms" class="btn">Manage Rooms</a>
+  </div>
+</section>
+</main>
+
+<%- include("partials/footer") %>
+
+<!-- CSS -->
+<style>
+  .dashboard {
+  text-align: center;
+  padding: 2rem;
+}
+
+.dashboard h1 {
+  font-size: 2rem;
+  color: #0077cc;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard p {
+  margin-bottom: 2rem;
+  color: #555;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.card h2 {
+  font-size: 2rem;
+  color: #0077cc;
+  margin-bottom: 0.5rem;
+}
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+</style>

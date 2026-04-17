@@ -1,0 +1,49 @@
+<%- include("../partials/header") %>
+
+<section class="form-container">
+  <h2>Room Management</h2>
+
+  <!-- 🔹 Allocate Room Button -->
+  <div class="action-bar">
+    <a href="/rooms/allocate" class="btn">Allocate Room to Student</a>
+  </div>
+
+  <!-- 🔹 Add Room Form -->
+  <form action="/rooms" method="POST">
+    <div class="form-group">
+      <label>Room Number:</label>
+      <input type="number" name="roomNo" required>
+    </div>
+
+    <div class="form-group">
+      <label>Capacity:</label>
+      <input type="number" name="capacity" required>
+    </div>
+
+    <button type="submit" class="btn">Add Room</button>
+  </form>
+</section>
+
+<section class="table-container">
+  <h3>All Rooms</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Room No</th>
+        <th>Capacity</th>
+        <th>Occupied</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% rooms.forEach(room => { %>
+        <tr>
+          <td><%= room.roomNo %></td>
+          <td><%= room.capacity %></td>
+          <td><%= room.occupants.length %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+
+<%- include("../partials/footer") %>

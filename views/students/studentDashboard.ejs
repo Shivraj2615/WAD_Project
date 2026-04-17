@@ -1,0 +1,51 @@
+<%- include("../partials/header") %>
+
+<section class="dashboard">
+  <h1>🎓 Student Dashboard</h1>
+  <p>Welcome, <%= student.name %></p>
+
+  <div class="card-container">
+    <div class="card">
+      <h3>Personal Details</h3>
+      <p><strong>Roll No:</strong> <%= student.rollNo %></p>
+      <p><strong>Course:</strong> <%= student.course %></p>
+      <p><strong>Year:</strong> <%= student.year %></p>
+      <p><strong>Email:</strong> <%= student.email %></p>
+    </div>
+
+    <div class="card">
+      <h3>Room Information</h3>
+      <% if (student.roomId) { %>
+        <p><strong>Room Number:</strong> <%= student.roomId.roomNo %></p>
+        <p><strong>Room Capacity:</strong> <%= student.roomId.capacity %></p>
+        <p><strong>Current Occupancy:</strong> <%= student.roomId.occupants.length %></p>
+      <% } else { %>
+        <p style="color:red;">Not Allocated Yet</p>
+      <% } %>
+    </div>
+  </div>
+
+  <a href="/logout" class="btn logout-btn">Logout</a>
+</section>
+
+<%- include("../partials/footer") %>
+
+<style>
+  .card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin: 2rem auto;
+  max-width: 800px;
+}
+
+.logout-btn {
+  background-color: #e63946;
+  margin-top: 1rem;
+}
+
+.logout-btn:hover {
+  background-color: #b71c1c;
+}
+
+</style>

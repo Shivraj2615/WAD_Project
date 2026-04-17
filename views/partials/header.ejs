@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Management</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+ <header>
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="/" class="brand">🏠 Hostel Management</a>
+    </div>
+
+    <div class="nav-center">
+      <ul>
+        <li><a href="/">Home</a></li>
+
+        <% if (userRole === 'admin') { %>
+          <li><a href="/students">Students</a></li>
+          <li><a href="/rooms">Rooms</a></li>
+        <% } %>
+
+        <% if (userRole === 'student') { %>
+          <li><a href="/student/dashboard">My Dashboard</a></li>
+        <% } %>
+      </ul>
+    </div>
+
+    <div class="nav-right">
+      <% if (isLoggedIn) { %>
+        <a href="/logout" class="btn logout">Logout</a>
+      <% } else { %>
+        <a href="/login" class="btn login">Login</a>
+      <% } %>
+    </div>
+  </nav>
+</header>
+</body>
+
+<style>
+  /* ===== Navbar Styling ===== */
+.navbar {
+  background-color: #0077cc;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.brand {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: white;
+  text-decoration: none;
+}
+
+.nav-center ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-center a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-center a:hover {
+  text-decoration: underline;
+}
+
+/* Buttons on right side */
+.nav-right .btn {
+  padding: 0.4rem 0.9rem;
+  border-radius: 5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.btn.login {
+  background-color: #2a9d8f;
+}
+
+.btn.login:hover {
+  background-color: #21867a;
+}
+
+.btn.logout {
+  background-color: #e63946;
+}
+
+.btn.logout:hover {
+  background-color: #c1121f;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 700px) {
+  .navbar {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .nav-center ul {
+    flex-direction: column;
+    margin-top: 0.5rem;
+  }
+
+  .nav-right {
+    margin-top: 0.5rem;
+  }
+}
+
+</style>
