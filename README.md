@@ -17,7 +17,7 @@ A mini DBMS project built using **Node.js, Express, MongoDB, and EJS**.
 
 ## ⚙️ Installation
 ```bash
-git clone https://github.com/Shivraj2615/hostel-management-system.git
-cd hostel-management-system
+git clone https://github.com/Shivraj2615/WAD_Project-system.git
+cd WAD_Project
 npm install
 npm start
